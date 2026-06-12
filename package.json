@@ -1,0 +1,17 @@
+{
+  "name": "ai-avatar-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web 右下角 Live2D 語音 AI 虛擬人 demo",
+  "main": "desktop/main.js",
+  "scripts": {
+    "desktop": "electron .",
+    "desktop:debug": "set AVATAR_DEBUG=1&& electron .",
+    "desktop:package": "node scripts/package-win.js",
+    "desktop:smoke": "node scripts/desktop-smoke.js"
+  },
+  "dependencies": {
+    "electron": "^42.4.0",
+    "ws": "^8.18.0"
+  }
+}

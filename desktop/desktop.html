@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Avatar Desktop</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Noto Sans TC", system-ui, sans-serif;
+  }
+
+  #chrome {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+  }
+
+  #drag-strip {
+    position: absolute;
+    top: 0;
+    left: 46px;
+    right: 92px;
+    height: 34px;
+    -webkit-app-region: drag;
+    z-index: 3;
+  }
+
+  #window-tools {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    z-index: 4;
+    -webkit-app-region: no-drag;
+  }
+
+  .win-btn {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(20, 22, 36, .46);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .win-btn:hover {
+    background: rgba(20, 22, 36, .7);
+  }
+
+  #avatar-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+  <div id="chrome">
+    <div id="drag-strip" title="拖曳移動"></div>
+    <div id="window-tools">
+      <button class="win-btn" id="btn-minimize" title="最小化" aria-label="最小化">-</button>
+      <button class="win-btn" id="btn-quit" title="結束" aria-label="結束">x</button>
+    </div>
+    <iframe id="avatar-frame" title="AI 虛擬人桌面版" allow="microphone; autoplay"></iframe>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const widgetParams = new URLSearchParams({
+      dev: '1',
+      desktop: '1',
+      api: params.get('api') || '',
+      stt: params.get('stt') || '',
+    });
+    if (params.get('voice')) widgetParams.set('voice', params.get('voice'));
+    const iframe = document.getElementById('avatar-frame');
+    iframe.src = '../widget.html?' + widgetParams.toString();
+
+    window.addEventListener('message', (event) => {
+      const data = event.data || {};
+      if (data.ns === 'avatar-widget' && data.type === 'close') {
+        window.DesktopAvatar && window.DesktopAvatar.close();
+      }
+    });
+
+    document.getElementById('btn-minimize').onclick = () => {
+      window.DesktopAvatar && window.DesktopAvatar.minimize();
+    };
+    document.getElementById('btn-quit').onclick = () => {
+      window.DesktopAvatar && window.DesktopAvatar.quit();
+    };
+  </script>
+</body>
+</html>
